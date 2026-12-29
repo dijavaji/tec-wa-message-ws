@@ -93,14 +93,14 @@ class BaileysService extends EventEmitter {
 
     socket.ev.on('connection.update', (update) => {
       this.handleConnectionUpdate(update, socket)
-    })
+    });
 
     socket.ev.on('messages.upsert', (event) => {
       // EventEmitter no espera promesas de los callbacks.
       this.handleMessagesUpsert(event).catch((error) => {
         logger.error(  { userId: this.userId, error }, 'Error procesando messages.upsert' );
       });
-    })
+    });
 
     return socket
   }
